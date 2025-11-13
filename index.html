@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.slim.js" integrity="sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=" crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #111;
+            color: #eee;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #222;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        header h1 {
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: #ccc;
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.5rem;
+        }
+
+        p, li, label {
+            color: #ddd;
+        }
+
+        ul {
+           list-style-type:none; 
+           padding-left:0; 
+           margin-top:.5rem; 
+           line-height:1.6em; 
+       }
+
+       ul li::before {
+           content:"•";
+           color:#888;
+           display:inline-block; 
+           width:.8em;
+       }
+
+       .rechner input[type="number"] {
+           width:100%;
+           padding:.5rem; 
+           margin-top:.3rem; 
+           background:#333; 
+           border:none; 
+           color:#fff; 
+       }
+       
+       .rechner button {
+           background:#555; 
+           color:#fff; 
+           border:none; 
+           padding:.7rem 1.2rem; 
+           cursor:pointer; 
+           margin-top:.8rem; 
+       }
+       
+       .rechner button:hover { background:#777;}
+
+       footer {
+          text-align:center; 
+          font-size:.9em; 
+          color:#999; 
+          padding-bottom:2rem;
+          position:relative;
+          transition:ease-in-out .3s all;
+      }
+
+      footer::after {
+          content:"🥚";
+          position:absolute;
+          left:50%;
+          top:0%;
+          transform:translateX(-50%);
+          opacity:0;
+      }
+      footer:hover span { opacity:0;}
+      footer:hover::after { opacity:1;}
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Good Pizza</h1>
+        <p>No bullshit.</p>
+    </header>
+
+    <main>
+
+        <section class="rezept">
+            <h2>Basic Dough</h2>
+            <ul>
+                <li>660g Flour, high gluten content, preferred Tipo 00 or in germany Typ 405. Try to get dedicated pizza flour.</li>
+                <li>425mL water, we dont care about temperature</li>
+                <li>Yeast, dry or alive doesnt matter. One packet or half a cube. Use as little as possible.</li>
+                <li>2 Tablespoons of salt</li>
+            </ul>
+
+            <p>Adjust these to your liking.</p>
+        </section>
+
+
+        <section class="rechner">
+            <h2>Alternatively: el calculatör</h2>
+
+
+            <script>
+                jQuery(function($) {
+                
+                  // B7 = pizzaNumber
+                  // B8 = pizzaSize
+                  // B9 = waterContent
+                
+                  var $pizzaNumber = $('#pizzaNumber');
+                  var $pizzaSize = $('#pizzaSize');
+                  var $pizzaWaterContent = $('#pizzaWaterContent');
+                  var $water = $('#water');
+                  var $flour = $('#flour');
+                  var $salt = $('#salt');
+                  var $yeast = $('#yeast');
+                
+                  updateMeasures();
+                  $pizzaNumber.on('change', updateMeasures);
+                  $pizzaSize.on('change', updateMeasures);
+                  $pizzaWaterContent.on('change', updateMeasures);
+                
+                  function updateMeasures() {
+                    var B7 = $pizzaNumber.val();
+                    var B8 = $pizzaSize.val();
+                    var B9 = $pizzaWaterContent.val();
+                
+                
+                    var flour = round((B7 * B8)/(1 + ( B9 / 100) + 0.03 + 0.002), 1);
+                    var water = round((flour * B9) / 100, 1);
+                    var salt = round(0.03 * flour, 1);
+                    var yeast = round(0.002 * flour, 1);
+                
+                    $flour.text(flour);
+                    $water.text(water);
+                    $salt.text(salt);
+                    $yeast.text(yeast);
+                  }
+                });
+                function round(number, precision) {
+                    var factor = Math.pow(10, precision);
+                    var tempNumber = number * factor;
+                    var roundedTempNumber = Math.round(tempNumber);
+                    return roundedTempNumber / factor;
+                };
+            </script>
+
+            <label for="pizzaNumber">
+                <input type="number" name="pizzaNumber" value="1" id="pizzaNumber"> Pizza(s) </label>
+            <label for="pizzaSize">
+                <input type="number" name="pizzaSize" value="250" id="pizzaSize"> grams (Dough ball weight)
+                <br>200 grams dough ball = small pizza, 300 grams = big one</label>
+            <br>
+            <label for="pizzaWaterContent">
+                <input type="number" name="pizzaWaterContent" value="57" id="pizzaWaterContent"> %Water Content
+                <br>(goes from 50% to 70% water content, 57% being the default value.) </label>
+
+            You need:
+            <br> •&nbsp;&nbsp;
+
+            <span id="flour"></span>&nbsp;g&nbsp;&nbsp;&nbsp;Flour
+            <br> •&nbsp;&nbsp;
+
+            <span id="water"></span>&nbsp;g (or ml)&nbsp;&nbsp;Water
+            <br> •&nbsp;&nbsp;
+
+            <span id="salt"></span> g&nbsp;&nbsp;Salt
+            <br> •&nbsp;&nbsp;
+
+            <span id="yeast"></span> g&nbsp;&nbsp;&nbsp;Fresh Yeast, just a rough idea
+            <br>
+
+        </section>
+
+
+        <section class="anleitung">
+            <h2>Sauce</h2>
+            <ul>
+                <li>whole canned tomatoes (git gud)</li>
+                <li>1 clove of garlic</li>
+                <li>few basil leaves</li>
+                <li>some oregano</li>
+                <li>some thyme</li>
+                <li>smol yeet of salt, pepper, sugar</li>
+                <li>optional half onion, i rarely do this but sometimes its nice</li>
+            </ul>
+            <h2>alternative</h2>
+            <p>Take the tomatoes out of the can, yeet away the tomatojuice and just crush the tomatoes with a clove of garlic and some salt. Enjoy the gentle peeling of your hands.</p>
+        </section>
+
+        <section class="anleitung">
+            <h2>Ingredients for the topping</h2>
+            <p>Whatever the fuck you want. I prefer just mozzarella. Try to get low moisture whole milk. This is not so easy obtainable but sometimes you can find (white) Scamorza, which works great. I prefet the unsmoked scamorza. Sprinkle some oregano
+                if you want</p>
+        </section>
+
+        <section class="anleitung">
+            <h2>Making the dough</h2>
+            <p>Yeet all the ingredients together and knead them until the dough is smooth. it will be slightly sticky. 10 minutes is roughly a good time. Your arms may hurt, viewer discretion is advised. Then you can either let it rise until doubled in size
+                and make your pizza however the fuck you want OR, which is what i do, just yeet the dough into the fridge and enjoy pizza whenever you want. If you want pizza, take the dough out of the fridge, let it get up to room temperature for easier
+                shaping and enjoy. I ate dough that was up to 7 days in the fridge, the texture and taste changes, this is the part where you can find your sweet spot if you are aiming for a 100% perfect pizza. Otherwise its juts a 99% good pizza. Its
+                diminishing returns.</p>
+        </section>
+
+        <section class="anleitung">
+            <h2>Making the sauce</h2>
+            <p>Yeet everything together and make a sauce out of it. You can use a blender, a mixer, whatever the fuck you want in the end you just want to have a sauce.</p>
+        </section>
+
+        <section class="anleitung">
+            <h2>Assembly instructions</h2>
+            <p>I prefer my dough on the bottom, stretched by hand with some additional flour to avoid stickage. Using a rolling pin is totaly fine. But by hand you can get more of those awesome bubbles, by only pushing the dough outside and not squishing
+                it. Ontop of my dough i prefer sauce, not to much. And to top it all of (pun intended) i sprinkle some pre grated mozzarella, less is more in this case for me.</p>
+
+        </section>
+
+        <section class="anleitung">
+            <h2>Baking.</h2>
+            <p>PRE HEAT THAT OVEN TO MAX AND YEET THE PIZZA INTO IT UNTIL IT LOOKS FOKIN AWESOME</p>
+
+        </section>
+
+    </main>
+
+    <footer>
+    <span>Flour power, zero skill 🍞</span>
+    </footer>
+
+</body>
+
+</html>
