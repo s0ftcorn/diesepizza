@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pizza</title>
-    <script src="https://code.jquery.com/jquery-3.7.1.slim.js" integrity="sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=" crossorigin="anonymous"></script>
     <style>
         body {
             background-color: #111;
@@ -130,83 +129,75 @@
 
 
             <script>
-                jQuery(function($) {
-                
-                  // B7 = pizzaNumber
-                  // B8 = pizzaSize
-                  // B9 = waterContent
-                
-                  var $pizzaNumber = $('#pizzaNumber');
-                  var $pizzaSize = $('#pizzaSize');
-                  var $pizzaWaterContent = $('#pizzaWaterContent');
-                  var $water = $('#water');
-                  var $flour = $('#flour');
-                  var $salt = $('#salt');
-                  var $yeast = $('#yeast');
-                
-                  updateMeasures();
-                  $pizzaNumber.on('change', updateMeasures);
-                  $pizzaSize.on('change', updateMeasures);
-                  $pizzaWaterContent.on('change', updateMeasures);
-                
-                  function updateMeasures() {
-                    var B7 = $pizzaNumber.val();
-                    var B8 = $pizzaSize.val();
-                    var B9 = $pizzaWaterContent.val();
-                
-                
-                    var flour = round((B7 * B8)/(1 + ( B9 / 100) + 0.03 + 0.002), 1);
-                    var water = round((flour * B9) / 100, 1);
-                    var salt = round(0.03 * flour, 1);
-                    var yeast = round(0.002 * flour, 1);
-                
-                    $flour.text(flour);
-                    $water.text(water);
-                    $salt.text(salt);
-                    $yeast.text(yeast);
-                  }
-                });
-                function round(number, precision) {
-                    var factor = Math.pow(10, precision);
-                    var tempNumber = number * factor;
-                    var roundedTempNumber = Math.round(tempNumber);
-                    return roundedTempNumber / factor;
-                };
-            </script>
+// I have no idea what im doing here
+document.addEventListener("DOMContentLoaded", function() {
 
-            <label for="pizzaNumber">
-                <input type="number" name="pizzaNumber" value="1" id="pizzaNumber"> Pizza(s) </label>
-            <label for="pizzaSize">
-                <input type="number" name="pizzaSize" value="250" id="pizzaSize"> grams (Dough ball weight)
-                <br>200 grams dough ball = small pizza, 300 grams = big one</label>
-            <br>
-            <label for="pizzaWaterContent">
-                <input type="number" name="pizzaWaterContent" value="57" id="pizzaWaterContent"> %Water Content
-                <br>(goes from 50% to 70% water content, 57% being the default value.) </label>
+    const pizzaNumber = document.getElementById('pizzaNumber');
+    const pizzaSize = document.getElementById('pizzaSize');
+    const pizzaWaterContent = document.getElementById('pizzaWaterContent');
 
-            You need:
-            <br> •&nbsp;&nbsp;
+    const flourEl = document.getElementById('flour');
+    const waterEl = document.getElementById('water');
+    const saltEl = document.getElementById('salt');
+    const yeastEl = document.getElementById('yeast');
 
-            <span id="flour"></span>&nbsp;g&nbsp;&nbsp;&nbsp;Flour
-            <br> •&nbsp;&nbsp;
+    function round(number, precision) {
+        const factor = Math.pow(10, precision);
+        return Math.round(number * factor) / factor;
+    }
 
-            <span id="water"></span>&nbsp;g (or ml)&nbsp;&nbsp;Water
-            <br> •&nbsp;&nbsp;
+    function updateMeasures() {
+        const B7 = parseFloat(pizzaNumber.value) || 0;
+        const B8 = parseFloat(pizzaSize.value) || 0;
+        const B9 = parseFloat(pizzaWaterContent.value) || 57;
 
-            <span id="salt"></span> g&nbsp;&nbsp;Salt
-            <br> •&nbsp;&nbsp;
+        const flour = round((B7 * B8)/(1 + (B9 / 100) + 0.03 + 0.002), 1);
+        const water = round((flour * B9) / 100, 1);
+        const salt = round(0.03 * flour, 1);
+        const yeast = round(0.002 * flour, 1);
 
-            <span id="yeast"></span> g&nbsp;&nbsp;&nbsp;Fresh Yeast, just a rough idea
-            <br>
+        flourEl.textContent = flour.toFixed(1);
+        
+        waterEl.textContent = water.toFixed(1);
+        saltEl.textContent   = salt.toFixed(1);
+        yeastEl.textContent   = yeast.toFixed(1);
+    }
 
-        </section>
+    pizzaNumber.addEventListener("input", updateMeasures);
+    pizzaSize.addEventListener("input", updateMeasures);
+    pizzaWaterContent.addEventListener("input", updateMeasures);
+
+    // Initiale Berechnung
+    updateMeasures();
+});
+</script>
+
+<label for="pizzaNumber">
+<input type="number" name="pizzaNumber" value="1" id="pizzaNumber"> Pizza(s)
+</label><br/>
+<label for="pizzaSize">
+<input type="number" name="pizzaSize" value="250" id="pizzaSize"> grams (Dough ball weight)<br/>
+200 g = small pizza,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp300 g = big one
+</label><br/>
+<label for="pizzaWaterContent">
+<input type="number" name="pizzaWaterContent" value="57" id="pizzaWaterContent"> % Water Content<br/>
+(goes from 50%–70%, default 57%)
+</label><br/>
+
+You need:<br/>
+•&ensp;<span id="flour"></span>&ensp;g Flour<br/>
+•&ensp;<span id="water"></span>&ensp;mL Water<br/>
+•&ensp;<span id="salt"></span>&ensp;g Salt<br/>
+•&ensp;<span id="yeast"></span>&ensp;g Yeast<br/>
+
+</section>
 
 
         <section class="anleitung">
             <h2>Sauce</h2>
             <ul>
-                <li>whole canned tomatoes (git gud)</li>
-                <li>1 clove of garlic</li>
+                <li>whole canned tomatoes (git gud 🍅)</li>
+                <li>1 clove of garlic 🧄</li>
                 <li>few basil leaves</li>
                 <li>some oregano</li>
                 <li>some thyme</li>
